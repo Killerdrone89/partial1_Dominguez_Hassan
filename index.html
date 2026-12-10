@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Parcial 1</title>
+    <style>
+        body {
+            background-color: #fff;
+            text-align: center;
+            margin: 0 auto;
+            padding: 28px 0 36px;
+            max-width: 320px;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #111;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        h2 {
+            margin: 12px 0 8px;
+            font-size: 11px;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 5px 0 10px;
+            font-size: 14px;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .logo {
+            width: 82px;
+            height: auto;
+            display: block;
+            margin: 18px auto 8px;
+        }
+
+        .student-photo {
+            width: 190px;
+            height: auto;
+            display: block;
+            margin: 12px auto 0;
+        }
+
+        .diagrama {
+            display: block;
+            width: 180px;
+            min-height: 17px;
+            margin: 4px auto;
+            padding: 3px 4px;
+            box-sizing: border-box;
+            border: 1px solid #777;
+            border-radius: 1px;
+            background: #e8e8e8;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 7px;
+            line-height: 11px;
+            cursor: pointer;
+            color: #333;
+            text-decoration: none;
+        }
+
+        a.diagrama {
+            width: 62px;
+            min-height: 12px;
+            margin: 3px auto 0;
+            border: 0;
+            background: transparent;
+            line-height: 12px;
+            color: #777;
+            font-size: 8px;
+            text-decoration: underline;
+        }
+
+        .student-info {
+            margin: 12px 0 0;
+            font-size: 10px;
+            line-height: 1.25;
+        }
+
+        .student-info strong {
+            display: block;
+            margin: 8px 0 10px;
+            font-size: 20px;
+            line-height: 1.1;
+        }
+
+        .student-info .email {
+            display: block;
+            margin-top: 7px;
+            font-family: "Times New Roman", serif;
+            font-size: 8px;
+        }
+
+        .visor-diagrama {
+            box-sizing: border-box;
+            width: min(850px, calc(100% - 32px));
+            height: min(65vh, 600px);
+            max-width: none;
+            padding: 20px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        .visor-diagrama::backdrop {
+            background: rgb(0 0 0 / 75%);
+        }
+
+        .visor-diagrama iframe {
+            width: 100%;
+            height: calc(100% - 48px);
+            border: 0;
+        }
+
+        .cerrar-visor {
+            float: right;
+            border: 0;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>PARTIAL 1 INDEX</h1>
+    <h3>QUALITY TOPICS FOR SOFTWARE DESIGN</h3>
+    <a class="diagrama" href="https://mario5.florian-rappl.de/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Jugar Super Mario Bros con musica">
+        PLAY MARIO
+    </a>
+    <img class="logo" src="imagenes/UTD.jpeg"
+         alt="Logotipo de la Universidad Tecnológica de Durango">
+
+    <h2>FLOWCHART SECTION</h2>
+    <button class="diagrama" type="button"
+            data-page="diagrama/diagrama_proceso_tienda_tecnologia.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 1 - MAIN PROCESS
+    </button>
+    <button class="diagrama" type="button"
+            data-page="diagrama/diagrama_actores_tienda_tecnologia.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 2 - CLIENTS
+    </button>
+    <button class="diagrama" type="button"
+            data-page="diagrama/diagrama_dinero_tienda_tecnologia.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 3 - MONEY
+    </button>
+    <h2>USE CASE DIAGRAM SECTION</h2>
+    <button class="diagrama" type="button"
+            data-page="diagrama/casos_uso_actor_banquero.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 1 - PROGRAMMADOR ACTOR
+    </button>
+    <button class="diagrama" type="button"
+            data-page="diagrama/casos_uso_actor_programador.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 2 - USER ACTOR
+    </button>
+    <button class="diagrama" type="button"
+            data-page="diagrama/casos_uso_actor_usuario.svg"
+            aria-haspopup="dialog" aria-controls="visor-diagrama">
+        DIAGRAM 3 - BANQUER ACTOR
+    </button>
+    <p class="student-info">STUDENT:
+    <strong>HASSAN AARON DOMINGUEZ DIAZ</strong>
+    <span class="email">EMAIL: hassandiaz89@gmail.com</span></p>
+    <img class="student-photo"
+     src="imagenes/student-hassan-aaron-dominguez-diaz.jpeg"
+     alt="Fotografía de Hassan Aaron Dominguez Diaz">
+    <dialog class="visor-diagrama" id="visor-diagrama"
+            aria-labelledby="titulo-visor">
+        <button class="cerrar-visor" id="cerrar-visor" type="button"
+                aria-label="Cerrar diagrama">&times;</button>
+        <h2 id="titulo-visor"></h2>
+        <iframe id="diagrama-incrustado" title="Diagrama ampliado"></iframe>
+    </dialog>
+
+    <script>
+        const visor = document.getElementById("visor-diagrama");
+        const titulo = document.getElementById("titulo-visor");
+        const diagramaIncrustado = document.getElementById("diagrama-incrustado");
+
+        document.querySelectorAll("button[data-page]").forEach((boton) => {
+            boton.addEventListener("click", () => {
+                titulo.textContent = boton.textContent.trim();
+                diagramaIncrustado.title = titulo.textContent;
+                diagramaIncrustado.src = boton.dataset.page;
+                visor.showModal();
+            });
+        });
+
+        document.getElementById("cerrar-visor").addEventListener("click", () => {
+            visor.close();
+        });
+
+        visor.addEventListener("click", (evento) => {
+            if (evento.target === visor) {
+                visor.close();
+            }
+        });
+
+        visor.addEventListener("close", () => {
+            diagramaIncrustado.removeAttribute("src");
+        });
+    </script>
+</body>
+</html>
